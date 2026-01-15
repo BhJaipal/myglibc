@@ -38,8 +38,7 @@ public:
 	}
 };
 
-
-Result enable() {
+test() {
 	Test<AllocTest> test;
 	test.add(&AllocTest::name_test);
 	test.add(&AllocTest::dealloc_test);

@@ -24,7 +24,7 @@ public:
 		heap.destroy();
 	}
 };
-Result enable() {
+test() {
 	Test<CustomHeap> test;
 	test.add(&CustomHeap::equal);
 	test.add([]() {

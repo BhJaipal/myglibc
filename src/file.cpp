@@ -8,28 +8,29 @@ extern "C" {
 }
 
 namespace std::io {
-	int File::write(const char *msg, libc::size_t n) {
+	Result<int> File::write(const char *msg, libc::size_t n) {
+		int x;
 		if (n == INT64_MAX) {
-			return ::write(fd, msg, ::strlen(msg));
-		} else return ::write(fd, msg, n);
+			x = ::write(fd, msg, ::strlen(msg));
+		} else x = ::write(fd, msg, n);
+		return Result<int>(x, x == -1);
 	}
-	int File::read(char *msg, libc::size_t n) {
-		return ::read(fd, msg, n);
+	Result<int> File::read(char *msg, libc::size_t n) {
+		int x = ::read(fd, msg, n);
+		return Result<int>(x, x == -1);
 	}
 
-	int File::fwrite(const char *fmt, ...) {
+	Result<int> File::fwrite(const char *fmt, ...) {
 		libc::va_list args;
 		va_start(args, fmt);
-		char* out;
-		::vasprintf(&out, fmt, args);
+		char out[100] = "";
+		::vsprintf(out, fmt, args);
 		va_end(args);
 		return write(out);
 	}
 
-	void File::close() {
-		if (closable) ::close(fd);
-		else {
-			stderr().write("\e[31mError:\e[0m This file is cannot be closed\b");
-		}
+	Result<int> File::close() {
+		int out = ::close(fd);
+		return Result<int>(out, out == -1);
 	}
 }

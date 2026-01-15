@@ -1,5 +1,5 @@
 #include <stdio.h>
-enum class Result {
+enum class TestResult {
 	FAILED = false,
 	PASS = true
 };
@@ -24,23 +24,23 @@ public:
 		solo_tests[len_solo++] = fn;
 	}
 	template <class ...U>
-	Result emit_all(U ...args) {
+	TestResult emit_all(U ...args) {
 		T obj(args...);
 		for (long i = 0; i < len; i++) {
 			bool (T::*fn)() = fns[i];
 			bool res = (obj.*fn)();
 			if (!res) {
-				return Result::FAILED;
+				return TestResult::FAILED;
 			}
 		}
 		for (long i = 0; i < len_solo; i++) {
 			bool (*fn)() = solo_tests[i];
 			bool res = fn();
 			if (!res) {
-				return Result::FAILED;
+				return TestResult::FAILED;
 			}
 		}
-		return Result::PASS;;
+		return TestResult::PASS;;
 	}
 };
 
@@ -67,3 +67,4 @@ public:
 	} else\
 		printf("\t\e[92m[" #value ".is_not_null()]\e[0m: passed\n");\
 
+#define test() TestResult enable()

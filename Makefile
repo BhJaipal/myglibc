@@ -32,10 +32,10 @@ bin-src/%:
 	g++ $(FLAGS) $@ lib/lib$(LIBC).so $(START) -o $(subst .c,, $(subst -src,,$@))
 
 run:
-	g++ $(FLAGS) $(call MAIN_FN, $@) build/lib$(LIBCXX).so -Wl,-rpath,./build
+	g++ $(FLAGS) $(call MAIN_FN, $@) build/lib$(LIBCXX).so -g -Wl,-rpath,./build
 
 run-static:
-	g++ $(FLAGS) $(call MAIN_FN, $@) -static build/lib$(LIBCXX).a -Wl,-rpath,./build
+	g++ $(FLAGS) $(call MAIN_FN, $@) -static build/lib$(LIBCXX).a -g -Wl,-rpath,./build
 
 retest:
 	for item in $(TESTS); do

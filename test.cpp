@@ -1,13 +1,13 @@
-#include "include/test.hpp"
 #include <stdio.h>
+#include <test.hpp>
 
-Result enable();
+test();
 
 int main(int argc, char *argv[]) {
-	Result res = enable();
+	TestResult res = enable();
 
 	// enable();
-	if (res == Result::PASS) {
+	if (res == TestResult::PASS) {
 		printf("\e[92mTest passed\n\e[0m");
 		return 0;
 	} else {

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "result.hpp"
 #include <stdint.h>
 #include "libc.hpp"
 
@@ -11,15 +12,21 @@ namespace std::io {
 		File() { closable = true; }
 
 	public:
+		static Result<File> open();
 		File& closable_(bool val) {
 			closable = val; return *this;
 		}
 
 		File(libc::size_t fd_): fd(fd_) { closable = true; }
-		int write(const char *msg, libc::size_t n = INT64_MAX);
-		int read(char *msg, libc::size_t n = INT64_MAX);
-		int fwrite(const char *fmt, ...);
-		void close();
+		[[nodiscard("Nigga use it")]] Result<int> write(const char *msg, libc::size_t n = INT64_MAX);
+
+		template <libc::size_t n>
+		[[nodiscard("Nigga use it")]] Result<int> read(char msg[n], libc::size_t size = n) {
+			return read((char *)msg, n);
+		}
+		[[nodiscard("Nigga use it")]] Result<int> read(char *msg, libc::size_t n = INT64_MAX);
+		[[nodiscard("Nigga use it")]] Result<int> fwrite(const char *fmt, ...);
+		Result<int> close();
 	};
 	__attribute__((__unused__)) static File stdout() {
 		return File(1).closable_(false);
