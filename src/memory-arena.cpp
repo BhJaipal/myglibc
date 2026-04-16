@@ -136,4 +136,3 @@ void MemoryArena::auto_defrag() {
 	}
 }
 
-void MemoryArena::defrag() {}

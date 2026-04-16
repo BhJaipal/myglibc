@@ -6,6 +6,7 @@ extern "C" {
 	namespace libc {
 		namespace net {
 #include <netinet/in.h>
+#include <arpa/inet.h>
 		}
 #include <unistd.h>
 	}
@@ -24,9 +25,17 @@ namespace std::net {
 			libc::syscall(SYS_exit, 1);
 		}
 	}
+	Result<int> Socket::connect(int port, const char ip[]) {
+		libc::net::sockaddr_in addr;
+		addr.sin_family = AF_INET;
+		addr.sin_port = libc::net::htons(port);
+		addr.sin_addr.s_addr = libc::net::inet_addr(ip);
+		int bound = libc::syscall(SYS_connect, fd, (libc::size_t)&addr, sizeof(addr));
+		return Result<int>(bound, bound == -1);
+	}
 	Result<int> Socket::bind(libc::uint16_t port) {
 		libc::net::sockaddr_in addr;
-		addr.sin_family = PF_INET;
+		addr.sin_family = AF_INET;
 		addr.sin_port = libc::net::htons(port);
 		addr.sin_addr.s_addr = libc::net::htonl(INADDR_ANY);
 		int bound = libc::syscall(SYS_bind, fd, (libc::size_t)&addr, sizeof(addr));

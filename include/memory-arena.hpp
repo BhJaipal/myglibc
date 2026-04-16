@@ -7,22 +7,22 @@ typedef long unsigned size_t;
 
 
 typedef struct _pointer_t {
+	_pointer_t *prev, *next;
 	void *ptr;
 	size_t size;
 	/* enable|in_use */
 	char flags;
-	_pointer_t *prev, *next;
 } *pointer_t;
 
 class MemoryArena {
+	_pointer_t head[20];
+	size_t inuse_sz, total_sz;
+	size_t n = 20;
+	/* these are set automatic */
 	int fd;
 	int flags;
 	int prot;
-	/* these are set automatic */
-	_pointer_t head[20];
-	size_t inuse_sz, total_sz;
 	char auto_defrag_;
-	size_t n = 20;
 public:
 
 	/**
@@ -54,8 +54,6 @@ public:
 
 	void dealloc(void *ptr);
 
-	/** WARN: Not implemented yet */
-	void defrag();
 	void auto_defrag();
 
 	void destroy();

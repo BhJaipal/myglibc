@@ -3,12 +3,10 @@
 #include <pthread.h>
 
 int main() {
-	auto fn = []() {
+	auto fn = [](int a) -> void {
 			std::io::stdout().write("Hello world\n");
+			std::io::stdout().fwrite("%d\n", 5);
 	};
-	pthread_t thr;
-	pthread_create(&thr, NULL, (void*(*)(void*))((void(*)())fn), NULL);
-	pthread_join(thr, NULL);
-	std::Thread<void()> y(fn);
+	std::Thread<void(int)> y(fn, 5);
 	y.join();
 }

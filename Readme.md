@@ -1,16 +1,12 @@
-# MYLIBC
+# STDC++-2
 
-> I started as me implementing syscalls in assembly
->
-> now I am trying to implement whole glibc
+> It is my own C++ stdlib
 
 ## Building
 
 ```sh
-make compile # create build/*.o of src
-make shared  # creates lib/libmyc.so
-# For C++
-make stdcxx  # creates lib/libstdc++.so
+make compile
+# creates build/libstdc++2.so and build/libstdc++2.a
 ```
 
 ## Run tests
@@ -27,8 +23,6 @@ make test TEST=(test-name)
 ## Compiling your files
 
 ```sh
-# For C
-make run your-file.c # run-static for static output
-# For C++
-make runpp your-file.c # runpp-static for static output
+make run your-file.c # run for linked with shared library
+make run-static your-file.c # run-static for linked with static library
 ```

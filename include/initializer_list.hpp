@@ -30,6 +30,7 @@ public:
 	// First element.
 	constexpr const_iterator
 	begin() const noexcept { return _M_array; }
+	_E* mut_begin() noexcept { return (_E*)_M_array; }
 
 	// One past the last element.
 	constexpr const_iterator

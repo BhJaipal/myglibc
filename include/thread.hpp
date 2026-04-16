@@ -13,8 +13,9 @@ class Thread<Ret(Args...)> {
 	void* (*fn_)(void*);
 	void *args_;
 public:
-	Thread(Ret (*fn)(Args...), void *args = NULL) {
-		args_ = args;
+	Thread(Ret (*fn)(Args...), Args... args) {
+		initializer_list<Args...> args__ = {args...};
+		args_ = args__.mut_begin();
 		fn_ = (void*(*)(void*))fn;
 		pthread_create(&thr, NULL, fn_, args_);
 	}
